@@ -1,18 +1,16 @@
-import React, { useContext } from "react";
-import { IoMdDoneAll } from "react-icons/io";
-
-import { UserContext } from "../context/Context";
 import { FaFlag } from "react-icons/fa6";
 import { useNavigate, useParams } from "react-router-dom";
+import { useSelector } from "react-redux";
 
-function  EditTask() {
-  const { task, setTask } = useContext(UserContext);
+function EditTask() {
+  // const { task, setTask } = useContext(UserContext);
+  const task = useSelector(state => state.todo.todos);
 
   const navigate = useNavigate();
-  const handleTaskEdit = (eleIdx) => {
-    
-    const seletedTask = task[eleIdx];
-    navigate(`/EditTask/${seletedTask.task}`);
+  const handleTaskEdit = (id) => {
+
+    // const seletedTask = task[eleIdx];
+    navigate(`/EditTask/${id}`);
   };
 
   const goBack = () => {
@@ -21,77 +19,89 @@ function  EditTask() {
 
 
 
-  const priorityCol = (priority) => {
-    if (priority == "low") {
-      return "text-green-500";
-    } else if (priority == "normal") {
-      return "text-blue-500";
-    } else if (priority == "high") {
-      return "text-orange-500";
-    } else if (priority == "urgent") {
-      return "text-red-500";
-    }
-    return "text-gray-500";
+  const priorityColor = (p) => {
+    return {
+      low: "bg-green-100 text-green-700 border-green-300",
+      normal: "bg-blue-100 text-blue-700 border-blue-300",
+      high: "bg-orange-100 text-orange-700 border-orange-300",
+      urgent: "bg-red-100 text-red-700 border-red-300",
+    }[p] || "bg-gray-100 text-gray-600 border-gray-300";
   };
 
   return (
-    <div className="box-border h-full min-h-screen p-3 w-full bg-gradient-to-r from-indigo-200 via-purple-300 to-pink-300">
-      <div className="p-3 bg-zinc-100 w-2/3 m-auto rounded mt-32 shadow-lg ">
-        <div className="flex flex-wrap w-full bg-gray-100 gap-4 justify-center">
-          {task.length < 1 ? <h1>No Task!!</h1> : ""}
-          {task.map((task, idx) => (
-            <div key={idx} className="m-1 ">
-              <div className={`lg:w-72 sm:w-full bg-blue-100 px-8 pt-2 pb-4 rounded-lg overflow-hidden text-start relative ${task.isDone?"opacity-50":"" }`}>
-                <h1 className="title-font sm:text-2xl text-xl font-medium text-gray-900 mb-1 ">
-                  {task.task}
-                </h1>
-                <h2 className="tracking-widest text-xs title-font font-medium text-gray-900 mb-3">
-                  {task.deadline
-                    ? new Date(task.deadline).toLocaleDateString("en-US", {
-                        year: "numeric",
-                        month: "long",
-                        day: "numeric",
-                      })
-                    : "No deadline"}
-                </h2>
-                <button className="inline-flex items-center justify-center border-0 py-2 px-6 focus:outline-none rounded outline outline-offset-2 outline-blue-500 mb-2">
-                  {task.priority}{" "}
-                  <FaFlag className={`ml-2 ${priorityCol(task.priority)}`} />
-                </button>
+    // <div className="p-5 bg-white/80 max-w-4xl m-auto rounded-2xl backdrop-blur-lg shadow-2xl">
+    <div className="max-w-5xl mx-auto px-5">
+      <h1 className="text-4xl font-bold text-center text-gray-800 mb-10 drop-shadow-sm">
+        Select Task to Edit
+      </h1>
 
-                {task.desc != "" ? (
-                  <p className="leading-relaxed mb-2">{task.desc}</p>
-                ) : (
-                  ""
-                )}
-                {/* <p className="leading-relaxed mb-3">
-              Photo booth fam kinfolk cold-pressed sriracha leggings jianbing
-              microdosing tousled waistcoat.
-            </p> */}
-                <div className="flex min-w-[128px] flex-col gap-3">
-                  <button
-                  type="button"
-                  onClick={() => handleTaskEdit(idx)}
-                  className="inline-flex items-center justify-center text-white bg-indigo-500 border-0 py-2 px-6 focus:outline-none hover:bg-indigo-600 rounded"
-                  >
-                    Edit
-                  </button>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {task.length === 0 && (
+          <h2 className="text-center text-xl font-semibold text-gray-700 col-span-full">
+            No Tasks Available! 😕
+          </h2>
+        )}
 
-        <button
-          type="button"
-          onClick={goBack}
-          className="w-full inline-flex items-center justify-center text-white bg-red-500 border-0 py-2 px-6 focus:outline-none hover:bg-red-700 rounded mt-5"
-        >
-          Back
-        </button>
+        {task.map((task) => (
+          <div
+            key={task.id}
+            className={`p-6 rounded-2xl shadow-lg bg-white border border-gray-200 transition-all hover:shadow-2xl hover:-translate-y-1 ${task.isDone ? "opacity-60" : ""
+              }`}
+          >
+            {/* Title */}
+            <h2 className="text-2xl font-semibold text-gray-800 mb-1">
+              {task.task}
+            </h2>
+
+            {/* Deadline */}
+            <p className="text-sm text-gray-500 font-medium mb-3">
+              {task.deadline
+                ? new Date(task.deadline).toLocaleDateString("en-US", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                })
+                : "No deadline"}
+            </p>
+
+            {/* Priority Badge */}
+            <span
+              className={`inline-flex items-center gap-2 px-3 py-1 border text-sm font-medium rounded-full mb-3 ${priorityColor(
+                task.priority
+              )}`}
+            >
+              {task.priority.toUpperCase()}
+              <FaFlag />
+            </span>
+
+            {/* Description */}
+            {task.desc && (
+              <p className="text-gray-700 text-sm mb-4 leading-relaxed">
+                {task.desc}
+              </p>
+            )}
+
+            {/* Edit Button */}
+            <button
+              onClick={() => handleTaskEdit(task.id)}
+              className="w-full py-2 font-medium rounded-xl text-white bg-indigo-500 hover:bg-indigo-600 transition"
+            >
+              Edit Task
+            </button>
+          </div>
+        ))}
       </div>
+
+      {/* Back Button */}
+      <button
+        onClick={() => navigate(-1)}
+        className="mt-10 w-full py-3 font-semibold text-lg rounded-xl bg-red-500 text-white hover:bg-red-600 transition"
+      >
+        Back
+      </button>
     </div>
   );
 }
 
-export default  EditTask;
+export default EditTask;
+// D:\Web_Dev\React\projectBeg\ToDoApp\src\component\EditTask.jsx

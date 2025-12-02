@@ -1,0 +1,15 @@
+<svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="#0B7B3E">
+  <!-- Top Checkmark -->
+  <path d="M25 40 L45 60 L80 20" stroke="#0B7B3E" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Middle Checkmark -->
+  <path d="M25 95 L45 115 L80 75" stroke="#0B7B3E" stroke-width="15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Bottom Circle -->
+  <circle cx="35" cy="155" r="15" fill="#0B7B3E" />
+
+  <!-- Right Lines -->
+  <rect x="100" y="25" width="80" height="20" rx="10" />
+  <rect x="100" y="80" width="80" height="20" rx="10" />
+  <rect x="100" y="135" width="80" height="20" rx="10" />
+</svg>

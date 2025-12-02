@@ -1,34 +1,52 @@
 import React from "react";
 import { FaListCheck } from "react-icons/fa6";
-import { Link, NavLink } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 
 function Nav() {
+  const linkClasses = ({ isActive }) =>
+    `transition-colors duration-200 hover:text-green-700 ${
+      isActive ? "text-green-800 font-bold" : "text-gray-700"
+    }`;
+
   return (
-    <>
-        <nav className="fixed top-0 left-0 right-0 z-50 box-border font-semibold text-2xl p-2 flex justify-start gap-20 bg-green-200 shadow-md">
-        <NavLink className="ml-2 text-5xl " to="/">
-          {<FaListCheck />}
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white shadow-md px-6 py-3 flex items-center justify-between">
+      {/* Logo */}
+      <NavLink to="/" className="text-4xl text-green-700 hover:text-green-800">
+        <FaListCheck />
+      </NavLink>
+
+      {/* Navigation Links */}
+      <div className="flex items-center gap-8 text-lg">
+        <NavLink to="/" className={linkClasses}>
+          Home
         </NavLink>
-        <div className="flex justify-around gap-10 mr-10 items-center	">
-          <NavLink className={(e)=> e.isActive? "text-red-600 shadow-xl":""} to="/">Home</NavLink>
-          {/* <NavLink className={(e)=> e.isActive? "text-red-600 shadow-xl":""} to="/features">Features</NavLink> */}
 
-          
-        <NavLink className={(e)=> e.isActive? "text-red-600 shadow-xl":""} to="/AddTask">+New Task</NavLink>
-          
-        <NavLink className={(e)=> e.isActive? "text-red-600 shadow-xl":""} to="/ViewTask">All Tasks</NavLink>
+        <NavLink to="/AddTask" className={linkClasses}>
+          + New Task
+        </NavLink>
 
-        <NavLink className={(e)=> e.isActive? "text-red-600 shadow-xl":""} to="/EditTask">Edit Tasks</NavLink>
-          
-        <NavLink className={(e)=> e.isActive? "text-red-600 shadow-xl":""} to="/DeleteTask">Delete Tasks</NavLink>
+        <NavLink to="/ViewTask" className={linkClasses}>
+          All Tasks
+        </NavLink>
 
-        
+        <NavLink to="/EditTask" className={linkClasses}>
+          Edit Tasks
+        </NavLink>
 
-        <NavLink className={(e)=> e.isActive? "text-red-600 shadow-xl":""} to="https://github.com/TruCoderJr/Todo">Code</NavLink>
-          {/* <NavLink to="/home/:id"></NavLink> */}
-        </div>
-      </nav>
-    </>
+        <NavLink to="/DeleteTask" className={linkClasses}>
+          Delete Tasks
+        </NavLink>
+
+        <a
+          href="https://github.com/TruCoderJr/Todo"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="text-gray-700 hover:text-green-700 transition-colors duration-200"
+        >
+          Code
+        </a>
+      </div>
+    </nav>
   );
 }
 
