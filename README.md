@@ -10,7 +10,7 @@ Easily add, view, edit, and delete tasks with priorities, deadlines, and complet
 
 ## 🌐 Live Demo
 
-Experience the application live here: 👉 https://football-buzz.vercel.app/
+Experience the application live here: 👉 https://to-do-app-two-xi-52.vercel.app/
 
 ## ✨ Key Features
 
@@ -80,34 +80,6 @@ To set up a local copy of this project, follow these simple steps.
 ```bash
   npm run dev
 ```
-
-## Project Structure
-
-src/
-├── app/
-│ └── store.js
-├── component/
-│ ├── AddTask.jsx
-│ ├── DeleteTask.jsx
-│ ├── EditTask.jsx
-│ ├── EditTaskDetails.jsx
-│ ├── ViewTask.jsx
-│ ├── Home.jsx
-│ └── Card.jsx
-├── features/
-│ └── todo/
-│ └── todoSlice.js
-├── context/
-│ └── Context.jsx
-├── App.jsx
-└── main.jsx
-
-```
-## Support
-
-If you like this project, please give it a ⭐ on GitHub!
-
-
 ## 👨‍💻 About the Developer
 This project was built by Md Tufail.
 
@@ -117,3 +89,9 @@ This project was built by Md Tufail.
     - LinkedIn: linkedin.com/in/tufailmd
     - GitHub: github.com/TufailMd
     - Email: jrtufailmd@gmail.com
+```
+## Support
+
+If you like this project, please give it a ⭐ on GitHub!
+
+```
